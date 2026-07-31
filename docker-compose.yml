@@ -1,0 +1,44 @@
+# Full stack for local development: database, API, and the web client.
+#   docker compose up --build   →  web on :5173, api on :8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tas
+      POSTGRES_PASSWORD: tas
+      POSTGRES_DB: tas
+    ports: ['5432:5432']
+    volumes: ['tas-db:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tas -d tas']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./server
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      NODE_ENV: development
+      PORT: 8080
+      DATABASE_URL: postgres://tas:tas@db:5432/tas
+      JWT_SECRET: dev-only-insecure-secret-change-me-please-32
+      CORS_ORIGINS: http://localhost:5173,http://localhost:4173
+      SEED_DEMO: 'true'
+      EMAIL_DRIVER: log
+      STORAGE_DRIVER: local
+      AI_DRIVER: disabled
+    ports: ['8080:8080']
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8080
+    depends_on: [api]
+    ports: ['5173:8080']
+
+volumes:
+  tas-db:

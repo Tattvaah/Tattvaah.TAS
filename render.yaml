@@ -1,0 +1,31 @@
+# Render Blueprint — deploys TAS One Role as a Static Site (recommended for a Vite SPA).
+# If `runtime: static` is not recognised by your Render account, create a Static Site
+# in the dashboard with: Build Command `npm install && npm run build`,
+# Publish Directory `dist`, and a Rewrite rule `/*  ->  /index.html`.
+services:
+  - type: web
+    name: tas-one-role
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

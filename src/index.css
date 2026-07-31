@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — the single source of colour truth.
+   Themes swap these variables; components never hard-code hex.
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --canvas: #f6f8f7;
+  --surface: #ffffff;
+  --surface-2: #eff3f1;
+  --line: #e8ecea;
+  --line-strong: #dbe1de;
+  --pine: #0b3b2a;
+  --pine-700: #0e4a34;
+  --pine-soft: rgba(11, 59, 42, 0.05);
+  --gold: #a8842a;
+  --accent: #0b3b2a;
+  --primary-bg: #0b3b2a;
+  --primary-fg: #ffffff;
+  --text: #0f1c15;
+  --text-2: #586a60;
+  --text-3: #66706a;
+  --ok: #1b7a4e;
+  --ok-soft: rgba(27, 122, 78, 0.09);
+  --warn: #92590f;
+  --warn-soft: rgba(173, 110, 21, 0.1);
+  --bad: #b23a2b;
+  --bad-soft: rgba(178, 58, 43, 0.07);
+  --bad-line: rgba(178, 58, 43, 0.22);
+  --tab-h: 60px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0e1512;
+  --surface: #161e19;
+  --surface-2: #1a221d;
+  --line: #242c27;
+  --line-strong: #323b35;
+  --pine: #0b3b2a;
+  --pine-700: #17694b;
+  --pine-soft: rgba(87, 199, 154, 0.08);
+  --gold: #c6a24e;
+  --accent: #5fcba0;
+  --primary-bg: #1e6e4e;
+  --primary-fg: #ffffff;
+  --text: #eaefec;
+  --text-2: #9daaa3;
+  --text-3: #8a968f;
+  --ok: #46c48c;
+  --ok-soft: rgba(70, 196, 140, 0.11);
+  --warn: #d69a45;
+  --warn-soft: rgba(214, 154, 69, 0.11);
+  --bad: #e06a5b;
+  --bad-soft: rgba(224, 106, 91, 0.1);
+  --bad-line: rgba(224, 106, 91, 0.24);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  html,
+  body {
+    background: var(--canvas);
+  }
+  body {
+    @apply font-sans text-ink antialiased;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: rgba(11, 59, 42, 0.08);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-faint uppercase;
+    font-size: 12px;
+    font-weight: 550;
+    letter-spacing: 0.04em;
+  }
+  /* Answer-first headline: mobile 30 -> desktop 40 */
+  .answer {
+    @apply font-semibold;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    max-width: 20ch;
+  }
+  @media (min-width: 640px) {
+    .answer {
+      font-size: 34px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .answer {
+      font-size: 40px;
+      max-width: 18ch;
+    }
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
